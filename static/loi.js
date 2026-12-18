@@ -471,7 +471,7 @@ function drawConv(anim){
     const k=anim&&!reduce&&!document.hidden?Math.min(1,(now-t0)/900):1,m=Math.max(2,Math.ceil(tr.length*k));
     x.clearRect(0,0,W,H);
     x.strokeStyle="rgba(10,15,30,.4)";x.lineWidth=1;x.beginPath();x.moveTo(L0,H-B0);x.lineTo(W-R0,H-B0);x.stroke();
-    x.fillStyle="#6b7385";x.font="10.5px 'JetBrains Mono',monospace";x.textAlign="left";x.fillText(`${tx("itération")} 0`,L0,H-6);x.textAlign="right";x.fillText(`${tx("itération")} ${tr[tr.length-1][0]} ${tx("(échelle log.)")}`,W-R0,H-6);
+    x.fillStyle="#6b7385";x.font="10.5px 'Source Code Pro',monospace";x.textAlign="left";x.fillText(`${tx("itération")} 0`,L0,H-6);x.textAlign="right";x.fillText(`${tx("itération")} ${tr[tr.length-1][0]} ${tx("(échelle log.)")}`,W-R0,H-6);
     x.strokeStyle=a1;x.lineWidth=2.4;x.beginPath();
     tr.slice(0,m).forEach((p,i)=>{if(p[1]===null)return;const px=sx(Math.log10(p[0]+1)),py=sy(p[1]);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
     const last=tr[m-1];if(last[1]!==null){x.fillStyle=a1;x.beginPath();x.arc(sx(Math.log10(last[0]+1)),sy(last[1]),4,0,7);x.fill()}
@@ -605,10 +605,10 @@ function draw(){
   cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);
   const W=r.width,H=r.height,Lm=52,Rm=18,Tm=22,Bm=36,{x0,x1,v0,v1,ymax,main,hist,bw}=m;
   ctx.clearRect(0,0,W,H);
-  if(m.empty){ctx.fillStyle="#6b7385";ctx.font="15px Inter,sans-serif";ctx.textAlign="center";ctx.fillText(m.empty,W/2,H/2);$("#tip").classList.remove("show");return}
+  if(m.empty){ctx.fillStyle="#6b7385";ctx.font="16px 'Source Sans 3',sans-serif";ctx.textAlign="center";ctx.fillText(m.empty,W/2,H/2);$("#tip").classList.remove("show");return}
   const sx=x=>Lm+(x-v0)/(v1-v0)*(W-Lm-Rm),sy=y=>H-Bm-y/ymax*(H-Bm-Tm);
   Object.assign(geo,{x0:v0,x1:v1,Lm,Rm,W});
-  ctx.font="11px 'JetBrains Mono',monospace";ctx.lineWidth=1;
+  ctx.font="11px 'Source Code Pro',monospace";ctx.lineWidth=1;
   const xt=xTicks(v0,v1,l.disc),xd=xDecimals(xt);
   xt.forEach(x=>{ctx.strokeStyle="#f0f2f6";ctx.beginPath();ctx.moveTo(sx(x),Tm);ctx.lineTo(sx(x),H-Bm);ctx.stroke();ctx.fillStyle="#6b7385";
     ctx.textAlign="center";ctx.fillText(tickF(x,xt.step<1e-4,xd),sx(x),H-Bm+17)});

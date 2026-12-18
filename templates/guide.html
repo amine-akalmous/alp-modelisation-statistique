@@ -7,7 +7,7 @@
 <link rel="icon" href="/static/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <link rel="stylesheet" href="{{ asset('style.css') }}">
@@ -23,31 +23,24 @@
     <div class="gridbg"></div>
     <div class="wrap">
       <div class="ghero">
-        <span class="tag reveal"><i></i>Le guide · 5 étapes · 10 minutes</span>
-        <h1 class="reveal d1">Avant de simuler,<br><span class="grad">comprendre.</span></h1>
+        <h1>Avant de simuler, comprendre</h1>
         <p class="lead reveal d2">Une loi de probabilité est un modèle. Elle n'est utile que si l'on sait ce que représente la variable, ce que l'on attend du modèle et quelles hypothèses on accepte en l'utilisant.</p>
-      </div>
-      <div class="gmap reveal d3">
-        <a href="#choisir"><b>01</b>Identifier sa variable</a><a href="#lire"><b>02</b>Lire les grandeurs</a><a href="#simulation"><b>03</b>Comprendre la simulation</a>
-        <a href="#donnees"><b>04</b>Importer ses données</a><a href="#interpreter"><b>05</b>Interpréter avec soin</a>
       </div>
     </div>
   </div>
 
   <div class="wrap guide">
     <nav class="stepper" id="stepper" aria-label="Progression dans le guide">
-      <i class="fill" id="fill"></i>
-      <a href="#choisir"><b>01</b>Identifier</a>
-      <a href="#lire"><b>02</b>Lire</a>
-      <a href="#simulation"><b>03</b>Simuler</a>
-      <a href="#donnees"><b>04</b>Importer</a>
-      <a href="#interpreter"><b>05</b>Interpréter</a>
+            <a href="#choisir"><b>1</b>Identifier</a>
+      <a href="#lire"><b>2</b>Lire</a>
+      <a href="#simulation"><b>3</b>Simuler</a>
+      <a href="#donnees"><b>4</b>Importer</a>
+      <a href="#interpreter"><b>5</b>Interpréter</a>
 
     </nav>
 
     <div>
       <section class="card gsec reveal" id="choisir">
-        <span class="label">01 · Partir du phénomène</span>
         <h2>Que représente votre variable ?</h2>
         <p>Votre variable <strong>compte</strong>-t-elle quelque chose (des succès, des événements, des essais) ou <strong>mesure</strong>-t-elle une grandeur qui peut prendre n'importe quelle valeur d'un intervalle (une durée, une tension, une pression) ? Dans le premier cas, la loi est discrète ; dans le second, elle est continue.</p>
         <table class="qtable"><thead><tr><th>Votre situation</th><th>Une loi à explorer</th></tr></thead><tbody id="choose"></tbody></table>
@@ -55,7 +48,6 @@
       </section>
 
       <section class="card gsec reveal" id="lire">
-        <span class="label">02 · Comprendre les grandeurs</span>
         <h2>Moyenne, dispersion, probabilité</h2>
         <div class="keys">
           <div><b>Espérance <span class="tx" data-t="E[X]"></span></b><span>La moyenne obtenue en répétant l'expérience un très grand nombre de fois.</span></div>
@@ -72,7 +64,6 @@
       </section>
 
       <section class="card gsec reveal" id="simulation">
-        <span class="label">03 · Expérimenter</span>
         <h2>Connaître le modèle, observer un échantillon</h2>
         <p>L'onglet Simulation tire des valeurs pseudo-aléatoires avec vos paramètres, puis ré-estime ces paramètres à partir de l'échantillon. L'écart entre « vrai » et « estimé » change à chaque tirage et se resserre quand n augmente, en <span class="tx" data-t="1/\sqrt{n}"></span>. Voyez-le :</p>
         <div class="demo">
@@ -81,11 +72,10 @@
           <div class="ctl" style="margin-top:6px">Dispersion des estimations : <span class="res" id="dS"></span><span class="muted" id="dS2"></span></div>
         </div>
         <p>Le champ <strong>graine</strong> rend un tirage reproductible : même graine et mêmes paramètres donnent le même échantillon, pratique pour préparer un exemple de cours.</p>
-        <div class="callout"><b>Multiplier les tirages ne remplace pas de nouvelles mesures.</b><p>Générer 10 000 valeurs à partir d'une loi ajustée sur 20 observations ne crée aucune information expérimentale. L'incertitude sur les paramètres estimés n'est pas reportée dans la simulation.</p></div>
+        <div class="callout"><b>Multiplier les tirages ne remplace pas de nouvelles mesures</b><p>Générer 10 000 valeurs à partir d'une loi ajustée sur 20 observations ne crée aucune information expérimentale. L'incertitude sur les paramètres estimés n'est pas reportée dans la simulation.</p></div>
       </section>
 
       <section class="card gsec reveal" id="donnees">
-        <span class="label">04 · Préparer son fichier</span>
         <h2>Une colonne, une variable</h2>
         <p>Dans l'onglet Application, tapez ou collez vos valeurs, ou ouvrez un fichier <strong>.txt</strong>, <strong>.csv</strong> ou <strong>.dat</strong>. Une liste peut être séparée par des retours à la ligne, des espaces ou des points-virgules ; virgule et point sont acceptés pour les décimales.</p>
         <p>Pour un <strong>tableau</strong> (colonnes séparées par des points-virgules, des tabulations ou des espaces), un menu permet de choisir la colonne à analyser ; les lignes d'en-tête et la ligne de titres sont reconnues automatiquement.</p>
@@ -99,7 +89,6 @@
       </section>
 
       <section class="card gsec reveal" id="interpreter">
-        <span class="label">05 · Interpréter</span>
         <h2>Un ajustement est un point de départ</h2>
         <div class="keys">
           <div><b>Dans la famille choisie</b><span>Les paramètres estimés ajustent cette loi à vos données ; ils ne prouvent pas que c'est la bonne loi.</span></div>
@@ -107,7 +96,7 @@
           <div><b>Indépendance</b><span>Les méthodes supposent des observations indépendantes et de même loi.</span></div>
         </div>
         <p>Avant d'ajuster, examinez les conditions d'acquisition : dérive d'un capteur, changement de réglage, valeurs aberrantes, effets systématiques. La méthode des moments est sensible aux valeurs extrêmes, surtout sur de petits échantillons. Enfin, ajuster une loi n'est pas une évaluation d'incertitude de mesure au sens métrologique.</p>
-        <div class="actions"><a class="btn primary" href="/#lois">Passer aux lois →</a></div>
+        <div class="actions"><a class="btn primary" href="/#lois">Passer aux lois</a></div>
       </section>
     </div>
   </div>

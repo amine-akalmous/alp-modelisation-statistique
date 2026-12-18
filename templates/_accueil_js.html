@@ -2,24 +2,16 @@
 <script>
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Cartes des lois (la courbe se dessine à l'apparition) */
+/* Cartes des lois : courbe, nom et paramètres */
 LAWS.forEach(L=>{
   const a=document.createElement("a");
-  a.className="card glow lawcard reveal";a.href=lawUrl(L.slug);a.dataset.slug=L.slug;a.dataset.tilt="";
-  a.innerHTML=`<svg viewBox="0 0 100 58" preserveAspectRatio="none"><path class="sp" d="${sparkPath(L,100,58,3)}"/></svg><h3>${L.name}</h3><span class="pr">${tx("paramètres : ")}${L.P.map(q=>q.s).join(", ")}</span><span class="ev">${L.ev}</span>`;
+  a.className="card lawcard";a.href=lawUrl(L.slug);a.dataset.slug=L.slug;
+  a.innerHTML=`<svg viewBox="0 0 100 58" preserveAspectRatio="none" aria-hidden="true"><line class="ax" x1="0" y1="57.5" x2="100" y2="57.5"/><path class="sp" d="${sparkPath(L,100,58,3)}"/></svg><h3>${L.name}</h3><span class="pr">${tx("paramètres : ")}${L.P.map(q=>q.s).join(", ")}</span>`;
   (L.disc?$("#gDisc"):$("#gCont")).appendChild(a);
-  const sp=a.querySelector(".sp");sp.style.setProperty("--len",Math.ceil(sp.getTotalLength())+1);
 });
 
-/* Filtre par situation */
-$("#filters").innerHTML=`<button class="on" data-i="-1">${tx("Toutes les lois")}</button>`+CHOOSE.map((c,i)=>`<button data-i="${i}">${c[2]}</button>`).join("");
-$("#filters").addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
-  const i=+b.dataset.i,keep=i<0?null:CHOOSE[i][1];
-  document.querySelectorAll(".lawcard").forEach(c=>{c.classList.toggle("dim",!!keep&&!keep.includes(c.dataset.slug));c.classList.toggle("hit",!!keep&&keep.includes(c.dataset.slug))});
-  $("#chooseText").textContent=i<0?tx("Sélectionnez votre situation pour voir la loi à explorer, ou ouvrez directement une loi."):CHOOSE[i][0]+tx(" Une piste, pas une sélection automatique.");
-});
+/* Notation de chaque loi, affichée dans la légende de la figure */
+const NT=["X ~ B(θ)","X ~ B(n, p)","X ~ P(λ)","X ~ G(p)","X ~ U{a…b}","X ~ U([a, b])","X ~ E(λ)","X ~ N(μ, σ²)","X ~ Γ(a, b)","X ~ W(a, b)"];
 
 /* Graphe animé qui passe d'une loi à l'autre :
    loi continue → courbe de densité ; loi discrète → bâtons P(X = k), comme sur les pages des lois */
@@ -38,7 +30,6 @@ $("#filters").addEventListener("click",e=>{
     const raw=(r.b-r.a)/5,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(s=>s*mag).find(s=>s>=raw*.999),t=[];
     for(let k=Math.ceil(r.a/st-1e-9);k*st<=r.b+st*1e-9;k++)t.push(+(k*st).toFixed(10)+0);return t;
   };
-  const NT=["X ~ B(θ)","X ~ B(n, p)","X ~ P(λ)","X ~ G(p)","X ~ U{a…b}","X ~ U([a, b])","X ~ E(λ)","X ~ N(μ, σ²)","X ~ Γ(a, b)","X ~ W(a, b)"];
   /* Ordre de passage : une loi discrète, puis une continue, en alternance */
   const ids=LAWS.map((_,i)=>i),dI=ids.filter(i=>LAWS[i].disc),cI=ids.filter(i=>!LAWS[i].disc);
   const ORDER=[];for(let i=0;i<Math.max(dI.length,cI.length);i++){if(i<dI.length)ORDER.push(dI[i]);if(i<cI.length)ORDER.push(cI[i])}
@@ -51,7 +42,7 @@ $("#filters").addEventListener("click",e=>{
     [...$("#vDots").children].forEach((e,i)=>e.classList.toggle("on",i===pos))}
   const sxv=(r,v)=>Lm+(W-Lm-Rm)*(v-r.a)/(r.b-r.a),sy=y=>H-Bm-y*(H-Bm-Tm);
   function axis(r,al){
-    if(al<=.01)return;x.globalAlpha=al;x.font="11px 'JetBrains Mono',monospace";x.textAlign="center";
+    if(al<=.01)return;x.globalAlpha=al;x.font="11px 'Source Code Pro',monospace";x.textAlign="center";
     ticks(r).forEach(v=>{const gx=sxv(r,v);x.strokeStyle="rgba(10,15,30,.06)";x.lineWidth=1;x.beginPath();x.moveTo(gx,Tm);x.lineTo(gx,H-Bm);x.stroke();
       x.fillStyle="#6b7385";x.fillText(fmt(v,2),gx,H-Bm+18)});
     x.globalAlpha=1;
