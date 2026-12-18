@@ -217,11 +217,8 @@ section.blk{padding-top:96px;padding-bottom:0}
 .hero h1{margin-top:0;font-size:clamp(30px,3vw,42px);line-height:1.15}
 .pres h2{font-size:21px;margin-bottom:4px}
 .go{display:flex;align-items:center;gap:26px;margin-top:28px}
-figure.viz{margin:0 0 113px;padding:0;background:none;align-self:end}
-@media (max-width:1100px){figure.viz{margin-bottom:0}}
+figure.viz{margin:0;padding:0;background:none;align-self:end}
 figure.viz canvas{height:clamp(240px,30vw,380px)}
-.viz figcaption{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5;color:var(--ink-2)}
-.viz figcaption b{color:var(--ink);margin-right:4px}
 .intro{color:var(--ink-2);margin-top:12px;white-space:pre-line}
 @media (max-width:680px){
 }
